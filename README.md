@@ -14,3 +14,12 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Firestore Indexes for Chat
+
+The real-time chat uses the following queries that may require single-field indexes in Firestore (create these in the Firebase Console -> Firestore -> Indexes):
+
+- Collection: `chats` — field: `lastMessageAt` (Ascending / Descending)
+- Subcollection: `chats/{chatId}/messages` — field: `createdAt` (Ascending / Descending)
+
+If Firestore warns with an index-needed error, follow the console link to create the suggested index.
